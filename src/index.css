@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #08080C;
+  --bg-surface: #121218;
+  --bg-elevated: #1A1A24;
+  --text-primary: #F3EFE6;
+  --text-secondary: #A6A095;
+  --border-subtle: rgba(212, 168, 75, 0.16);
+  --border-gold: rgba(212, 168, 75, 0.45);
+  --gold-primary: #D4A84B;
+  --gold-glow: #F2C96B;
+  --crimson-primary: #C8282E;
+  --jade-spirit: #4FD1C5;
+
+  --biome-plains: #65A30D;
+  --biome-jungle: #10B981;
+  --biome-desert: #D97706;
+  --biome-snow: #38BDF8;
+  --biome-volcano: #EA580C;
+  --biome-abyss: #DC2626;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Spectral', Georgia, serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  button, a, [role="tab"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role="tab"]:focus-visible {
+    outline: 2px solid var(--gold-glow);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes altar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-altar-spin {
+  animation: altar-spin 40s linear infinite;
+}
+
+.animate-subtle-float {
+  animation: subtle-float 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-altar-spin,
+  .animate-subtle-float {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle gold divider */
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 168, 75, 0.35) 50%,
+    transparent 100%
+  );
+}
+
+/* Subtle panel styling */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-card:hover {
+  border-color: var(--border-gold);
+}

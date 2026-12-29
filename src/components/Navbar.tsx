@@ -1,0 +1,144 @@
+import { useState } from 'react';
+import { Download, Menu, X } from 'lucide-react';
+import { RELEASE_CONFIG } from '../config/release';
+import { HAS_GALLERY_IMAGES } from '../config/gallery';
+import { useLanguage } from '../i18n/LanguageContext';
+
+interface NavbarProps {
+  onDownloadClick: () => void;
+}
+
+export function Navbar({ onDownloadClick }: NavbarProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { lang, setLang, content } = useLanguage();
+
+  const navItems = HAS_GALLERY_IMAGES
+    ? content.nav
+    : content.nav.filter((item) => item.href !== '#thu-vien');
+
+  const handleDownload = () => {
+    setMobileOpen(false);
+    onDownloadClick();
+  };
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-[rgba(212,168,75,0.16)] bg-[#08080C]">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Brand Logo */}
+        <a
+          href="#top"
+          className="flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-[#F2C96B]"
+          aria-label={content.a11y.logoAriaLabel}
+        >
+          <img
+            src="./assets/ui/Logo_DarkSurvival.png"
+            alt="Dark Survival"
+            className="h-9 w-auto object-contain sm:h-10"
+          />
+        </a>
+
+        {/* Desktop Nav Links */}
+        <nav aria-label={content.a11y.mainNavAriaLabel} className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="rounded-md px-3.5 py-2 text-sm font-medium text-[#A6A095] transition-colors hover:bg-[#1A1A24] hover:text-[#F3EFE6]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Language Toggle + CTA + Mobile Menu Button */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Segmented VI | EN Toggle */}
+          <div
+            role="group"
+            aria-label={content.a11y.langToggleLabel}
+            className="inline-flex items-center rounded-md border border-[rgba(212,168,75,0.28)] bg-[#121218] p-0.5 font-mono-tech text-xs font-medium"
+          >
+            <button
+              type="button"
+              onClick={() => setLang('vi')}
+              aria-pressed={lang === 'vi'}
+              className={`rounded px-2 py-1 transition-colors ${
+                lang === 'vi'
+                  ? 'bg-[#D4A84B]/20 text-[#F2C96B]'
+                  : 'text-[#A6A095] hover:text-[#F3EFE6]'
+              }`}
+            >
+              VI
+            </button>
+            <span className="text-[10px] text-[rgba(212,168,75,0.28)] select-none" aria-hidden="true">
+              |
+            </span>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              className={`rounded px-2 py-1 transition-colors ${
+                lang === 'en'
+                  ? 'bg-[#D4A84B]/20 text-[#F2C96B]'
+                  : 'text-[#A6A095] hover:text-[#F3EFE6]'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
+          {RELEASE_CONFIG.status === 'available' && RELEASE_CONFIG.downloadUrl ? (
+            <a
+              href={RELEASE_CONFIG.downloadUrl}
+              download
+              className="inline-flex items-center gap-2 rounded-md bg-[#D4A84B] px-3 py-2 text-xs font-semibold text-[#0B0A08] transition-colors hover:bg-[#F2C96B] sm:px-3.5 sm:text-sm"
+            >
+              <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{content.navCta}</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={handleDownload}
+              className="inline-flex items-center gap-2 rounded-md bg-[#D4A84B] px-3 py-2 text-xs font-semibold text-[#0B0A08] transition-colors hover:bg-[#F2C96B] sm:px-3.5 sm:text-sm"
+            >
+              <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{content.navCta}</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[rgba(212,168,75,0.2)] bg-[#121218] text-[#F3EFE6] transition-colors hover:border-[rgba(212,168,75,0.45)] md:hidden"
+            aria-label={mobileOpen ? content.a11y.closeMenuLabel : content.a11y.openMenuLabel}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Dropdown */}
+      {mobileOpen && (
+        <nav
+          aria-label={content.a11y.mobileNavAriaLabel}
+          className="border-t border-[rgba(212,168,75,0.16)] bg-[#121218] px-4 py-3 md:hidden"
+        >
+          <div className="flex flex-col gap-1">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="rounded-md px-3 py-2.5 text-sm font-medium text-[#F3EFE6] transition-colors hover:bg-[#1A1A24] hover:text-[#F2C96B]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
