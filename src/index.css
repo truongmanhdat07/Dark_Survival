@@ -121,13 +121,19 @@
 }
 
 .animate-marquee-row-1 {
-  animation: marquee-rtl 42s linear infinite;
+  animation: marquee-rtl 130s linear infinite;
   will-change: transform;
 }
 
 .animate-marquee-row-2 {
-  animation: marquee-rtl 52s linear infinite;
-  animation-delay: -18s;
+  animation: marquee-rtl 162s linear infinite;
+  animation-delay: -48s;
+  will-change: transform;
+}
+
+.animate-marquee-row-3 {
+  animation: marquee-rtl 146s linear infinite;
+  animation-delay: -92s;
   will-change: transform;
 }
 
@@ -174,6 +180,7 @@
   .animate-subtle-float,
   .animate-marquee-row-1,
   .animate-marquee-row-2,
+  .animate-marquee-row-3,
   .animate-fade-scale-in,
   .animate-ember {
     animation: none !important;

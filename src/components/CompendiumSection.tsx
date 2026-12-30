@@ -18,18 +18,14 @@ const ROW_1_ITEMS: CompendiumCardItem[] = [
   { id: 'r1-boss-cuu-u', src: './assets/bosses/boss-cuu-u.png', category: 'boss', accent: '#DC2626' },
   { id: 'r1-tower-emerald-c', src: './assets/towers/Tower_EmeraldCannon.png', category: 'tower', accent: '#10B981' },
   { id: 'r1-enemy-witch', src: './assets/compendium/enemies/zombie-witch.png', category: 'enemy', accent: '#A855F7' },
-  { id: 'r1-animal-tiger', src: './assets/compendium/animals/tiger.png', category: 'animal', accent: '#D97706' },
   { id: 'r1-tower-heal', src: './assets/towers/Tower_Healing_Advanced.png', category: 'tower', accent: '#4FD1C5' },
+  { id: 'r1-animal-tiger', src: './assets/compendium/animals/tiger.png', category: 'animal', accent: '#D97706' },
   { id: 'r1-enemy-golem', src: './assets/compendium/enemies/lava-golem.png', category: 'enemy', accent: '#C8282E' },
   { id: 'r1-boss-red-dragon', src: './assets/bosses/boss-red-dragon.png', category: 'boss', accent: '#F2C96B' },
-  { id: 'r1-animal-rhino', src: './assets/compendium/animals/snow-rhino.png', category: 'animal', accent: '#10B981' },
   { id: 'r1-tower-obsidian-c', src: './assets/towers/Tower_ObsidianCannon.png', category: 'tower', accent: '#A855F7' },
-  { id: 'r1-enemy-mage-blue', src: './assets/compendium/enemies/zombie-mage-blue.png', category: 'enemy', accent: '#A855F7' },
-  { id: 'r1-boss-black-wuchang', src: './assets/bosses/miniboss-black-wuchang.png', category: 'boss', accent: '#DC2626' },
+  { id: 'r1-animal-rhino', src: './assets/compendium/animals/snow-rhino.png', category: 'animal', accent: '#10B981' },
   { id: 'r1-tower-stone', src: './assets/towers/Tower_StoneAttack.png', category: 'tower', accent: '#9CA3AF' },
-  { id: 'r1-enemy-butcher', src: './assets/compendium/enemies/zombie-butcher.png', category: 'enemy', accent: '#C8282E' },
-  { id: 'r1-animal-deer', src: './assets/compendium/animals/deer.png', category: 'animal', accent: '#10B981' },
-  { id: 'r1-boss-worm', src: './assets/bosses/boss-giant-worm.png', category: 'boss', accent: '#F2C96B' },
+  { id: 'r1-enemy-mage-blue', src: './assets/compendium/enemies/zombie-mage-blue.png', category: 'enemy', accent: '#A855F7' },
 ];
 
 const ROW_2_ITEMS: CompendiumCardItem[] = [
@@ -37,21 +33,40 @@ const ROW_2_ITEMS: CompendiumCardItem[] = [
   { id: 'r2-tower-diamond', src: './assets/towers/Tower_DiamondCannon.png', category: 'tower', accent: '#38BDF8' },
   { id: 'r2-boss-skel-dragon', src: './assets/bosses/boss-skeleton-dragon.png', category: 'boss', accent: '#F2C96B' },
   { id: 'r2-animal-lion', src: './assets/compendium/animals/lion.png', category: 'animal', accent: '#D97706' },
-  { id: 'r2-enemy-yeti', src: './assets/compendium/enemies/snow-yeti.png', category: 'enemy', accent: '#A855F7' },
   { id: 'r2-tower-ruby-c', src: './assets/towers/Tower_RubyCannon.png', category: 'tower', accent: '#F43F5E' },
-  { id: 'r2-animal-turtle', src: './assets/compendium/animals/giant-turtle.png', category: 'animal', accent: '#10B981' },
-  { id: 'r2-enemy-giant', src: './assets/compendium/enemies/zombie-giant.png', category: 'enemy', accent: '#C8282E' },
+  { id: 'r2-enemy-yeti', src: './assets/compendium/enemies/snow-yeti.png', category: 'enemy', accent: '#A855F7' },
   { id: 'r2-boss-white-wuchang', src: './assets/bosses/miniboss-white-wuchang.png', category: 'boss', accent: '#F2C96B' },
   { id: 'r2-tower-slow', src: './assets/towers/Tower_SpeedDown_Advanced.png', category: 'tower', accent: '#38BDF8' },
-  { id: 'r2-animal-bear', src: './assets/compendium/animals/polar-bear.png', category: 'animal', accent: '#10B981' },
-  { id: 'r2-enemy-mage-red', src: './assets/compendium/enemies/zombie-mage-red.png', category: 'enemy', accent: '#C8282E' },
+  { id: 'r2-animal-turtle', src: './assets/compendium/animals/giant-turtle.png', category: 'animal', accent: '#10B981' },
+  { id: 'r2-enemy-giant', src: './assets/compendium/enemies/zombie-giant.png', category: 'enemy', accent: '#C8282E' },
   { id: 'r2-tower-obsidian-a', src: './assets/towers/Tower_ObsidianAttack.png', category: 'tower', accent: '#A855F7' },
   { id: 'r2-boss-spider', src: './assets/bosses/boss-giant-spider.png', category: 'boss', accent: '#DC2626' },
-  { id: 'r2-enemy-armored', src: './assets/compendium/enemies/zombie-armored.png', category: 'enemy', accent: '#A855F7' },
-  { id: 'r2-animal-boar', src: './assets/compendium/animals/boar.png', category: 'animal', accent: '#D97706' },
+  { id: 'r2-enemy-mage-red', src: './assets/compendium/enemies/zombie-mage-red.png', category: 'enemy', accent: '#C8282E' },
   { id: 'r2-tower-silver', src: './assets/towers/Tower_SilverCannon.png', category: 'tower', accent: '#CBD5E1' },
-  { id: 'r2-boss-snake', src: './assets/bosses/boss-giant-snake.png', category: 'boss', accent: '#F2C96B' },
 ];
+
+const ROW_3_ITEMS: CompendiumCardItem[] = [
+  { id: 'r3-animal-deer', src: './assets/compendium/animals/deer.png', category: 'animal', accent: '#10B981' },
+  { id: 'r3-tower-wood', src: './assets/towers/Tower_WoodAttack.png', category: 'tower', accent: '#B45309' },
+  { id: 'r3-enemy-butcher', src: './assets/compendium/enemies/zombie-butcher.png', category: 'enemy', accent: '#C8282E' },
+  { id: 'r3-boss-black-wuchang', src: './assets/bosses/miniboss-black-wuchang.png', category: 'boss', accent: '#DC2626' },
+  { id: 'r3-tower-iron', src: './assets/towers/Tower_IronCannon.png', category: 'tower', accent: '#94A3B8' },
+  { id: 'r3-animal-bear', src: './assets/compendium/animals/polar-bear.png', category: 'animal', accent: '#10B981' },
+  { id: 'r3-boss-worm', src: './assets/bosses/boss-giant-worm.png', category: 'boss', accent: '#F2C96B' },
+  { id: 'r3-tower-emerald-a', src: './assets/towers/Tower_EmeraldAttack.png', category: 'tower', accent: '#10B981' },
+  { id: 'r3-enemy-armored', src: './assets/compendium/enemies/zombie-armored.png', category: 'enemy', accent: '#A855F7' },
+  { id: 'r3-tower-ruby-a', src: './assets/towers/Tower_RubyAttack.png', category: 'tower', accent: '#F43F5E' },
+  { id: 'r3-animal-boar', src: './assets/compendium/animals/boar.png', category: 'animal', accent: '#D97706' },
+  { id: 'r3-boss-snake', src: './assets/bosses/boss-giant-snake.png', category: 'boss', accent: '#F2C96B' },
+  { id: 'r3-tower-powerdown', src: './assets/towers/Tower_PowerDown_Advanced.png', category: 'tower', accent: '#A855F7' },
+  { id: 'r3-enemy-zombie', src: './assets/compendium/enemies/zombie.png', category: 'enemy', accent: '#C8282E' },
+];
+
+const MARQUEE_ROWS = [
+  { items: ROW_1_ITEMS, animClass: 'animate-marquee-row-1', spacingClass: '' },
+  { items: ROW_2_ITEMS, animClass: 'animate-marquee-row-2', spacingClass: 'mt-3 sm:mt-4' },
+  { items: ROW_3_ITEMS, animClass: 'animate-marquee-row-3', spacingClass: 'mt-3 sm:mt-4' },
+] as const;
 
 function CategoryBadge({ category, accent }: { category: CardCategory; accent: string }) {
   const Icon =
@@ -74,10 +89,11 @@ function CategoryBadge({ category, accent }: { category: CardCategory; accent: s
   );
 }
 
-function CompendiumCard({ item }: { item: CompendiumCardItem }) {
+function CompendiumCard({ item, instanceKey }: { item: CompendiumCardItem; instanceKey: string }) {
   const isBoss = item.category === 'boss';
 
   if (item.category === 'animal') {
+    const gradientId = `hex-bg-${instanceKey}`;
     return (
       <div className="group relative h-24 w-24 shrink-0 transition-transform duration-200 hover:z-20 hover:scale-110 sm:h-28 sm:w-28">
         {/* Crisp SVG Hexagonal Frame */}
@@ -87,14 +103,14 @@ function CompendiumCard({ item }: { item: CompendiumCardItem }) {
           aria-hidden="true"
         >
           <defs>
-            <radialGradient id={`hex-bg-${item.id}`} cx="50%" cy="50%" r="55%">
+            <radialGradient id={gradientId} cx="50%" cy="50%" r="55%">
               <stop offset="0%" stopColor={item.accent} stopOpacity="0.24" />
               <stop offset="100%" stopColor="#121218" stopOpacity="0.98" />
             </radialGradient>
           </defs>
           <polygon
             points="50,3 94,27 94,73 50,97 6,73 6,27"
-            fill={`url(#hex-bg-${item.id})`}
+            fill={`url(#${gradientId})`}
             stroke={item.accent}
             strokeWidth="2.4"
             strokeLinejoin="round"
@@ -170,7 +186,7 @@ export function CompendiumSection() {
         </Reveal>
       </div>
 
-      {/* Dual-Row Infinite Marquee (always moving right-to-left, never pauses on hover) */}
+      {/* Triple-Row Infinite Marquee (always moving right-to-left, never pauses on hover) */}
       <div className="relative mt-12 w-full overflow-x-hidden py-4">
         {/* Left & Right Void Fade Masks */}
         <div
@@ -188,19 +204,17 @@ export function CompendiumSection() {
           aria-hidden="true"
         />
 
-        {/* Row 1 */}
-        <div className="flex w-max items-center gap-4 py-2 sm:gap-5 animate-marquee-row-1">
-          {[...ROW_1_ITEMS, ...ROW_1_ITEMS].map((item, idx) => (
-            <CompendiumCard key={`${item.id}-${idx}`} item={item} />
-          ))}
-        </div>
-
-        {/* Row 2 (offset timing for natural interplay) */}
-        <div className="mt-3 flex w-max items-center gap-4 py-2 sm:mt-4 sm:gap-5 animate-marquee-row-2">
-          {[...ROW_2_ITEMS, ...ROW_2_ITEMS].map((item, idx) => (
-            <CompendiumCard key={`${item.id}-${idx}`} item={item} />
-          ))}
-        </div>
+        {MARQUEE_ROWS.map((row) => (
+          <div
+            key={row.animClass}
+            className={`${row.spacingClass} flex w-max items-center gap-4 py-2 sm:gap-5 ${row.animClass}`.trim()}
+          >
+            {[...row.items, ...row.items, ...row.items, ...row.items].map((item, idx) => {
+              const instanceKey = `${item.id}-${idx}`;
+              return <CompendiumCard key={instanceKey} item={item} instanceKey={instanceKey} />;
+            })}
+          </div>
+        ))}
       </div>
     </section>
   );
