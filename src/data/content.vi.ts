@@ -30,10 +30,10 @@ export const CONTENT_VI: SiteContent = {
 
   nav: [
     { label: 'Cốt Truyện', href: '#cot-truyen' },
+    { label: 'Bách Khoa', href: '#bach-khoa' },
     { label: 'Thế Giới & Boss', href: '#the-gioi-boss' },
     { label: 'Trang Bị & Tháp', href: '#trang-bi-thap' },
     { label: 'Thư Viện', href: '#thu-vien' },
-    { label: 'Cấu Hình', href: '#cau-hinh' },
   ],
 
   navCta: 'Tải Game',
@@ -119,6 +119,14 @@ export const CONTENT_VI: SiteContent = {
         },
       },
     ],
+  },
+
+  compendiumSection: {
+    eyebrow: 'BÁCH KHOA THẾ GIỚI',
+    title: 'Tháp Tu Tiên, Quái Đêm & Sinh Vật Hắc Ám',
+    subtitle:
+      'Hàng loạt tháp phòng thủ, thú hoang dã, bầy cương thi ban đêm và những kẻ canh giữ cổ xưa đang chờ bạn khám phá.',
+    ariaLabel: 'Bách khoa các tháp phòng thủ, thú hoang, quái đêm và Boss trong Dark Survival',
   },
 
   worldSection: {
@@ -431,48 +439,12 @@ export const CONTENT_VI: SiteContent = {
     placeholderLabel: 'Sắp Công Bố',
   },
 
-  specsSection: {
-    eyebrow: 'CẤU HÌNH HỆ THỐNG',
-    title: 'Nhẹ Nhàng & Mượt Mà Trên PC Windows',
-    subtitle:
-      'Tối ưu gọn nhẹ để bạn dễ dàng trải nghiệm trên hầu hết máy tính và laptop Windows hiện nay.',
-    forPlatformLabel: 'Dành cho PC Windows',
-    specs: [
-      {
-        title: 'Cấu Hình Tối Thiểu',
-        badge: 'Tối Thiểu',
-        highlightNote: 'Chạy ổn định trên laptop Windows phổ thông',
-        rows: [
-          { label: 'Hệ điều hành', value: 'Windows 10 / 11 (64-bit)' },
-          { label: 'Vi xử lý (CPU)', value: 'Intel Core i3 / AMD Ryzen 3 trở lên' },
-          { label: 'Bộ nhớ (RAM)', value: '4 GB RAM' },
-          { label: 'Đồ họa (GPU)', value: 'Card đồ họa tích hợp hỗ trợ DirectX 11' },
-          { label: 'Dung lượng trống', value: '1 GB' },
-        ],
-      },
-      {
-        title: 'Cấu Hình Khuyến Nghị',
-        badge: 'Khuyến Nghị',
-        highlightNote: 'Trải nghiệm mượt mà trong mọi trận chiến',
-        rows: [
-          { label: 'Hệ điều hành', value: 'Windows 10 / 11 (64-bit)' },
-          { label: 'Vi xử lý (CPU)', value: 'Intel Core i5 / AMD Ryzen 5 trở lên' },
-          { label: 'Bộ nhớ (RAM)', value: '8 GB RAM' },
-          {
-            label: 'Đồ họa (GPU)',
-            value: 'Intel Iris Xe / AMD Radeon Vega hoặc GPU rời DirectX 11/12',
-          },
-          { label: 'Dung lượng trống', value: '2 GB SSD' },
-        ],
-      },
-    ],
-  },
-
   finalCta: {
     eyebrow: 'SẴN SÀNG BƯỚC VÀO BÓNG TỐI?',
     title: 'Hành Trình Sinh Tồn Đang Chờ Phía Trước',
     subtitle:
       'Dựng căn cứ, tôi luyện trang bị, chinh phục 5 Hang Động Lớn và đối mặt với Cửu U tại Đấu Trường Luyện Ngục.',
+    forPlatformLabel: 'Dành cho PC Windows',
   },
 
   downloadModal: {

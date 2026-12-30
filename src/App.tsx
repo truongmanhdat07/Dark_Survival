@@ -3,6 +3,7 @@ import { LanguageProvider } from './i18n/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { StorySection } from './components/StorySection';
+import { CompendiumSection } from './components/CompendiumSection';
 import { WorldBossSection } from './components/WorldBossSection';
 import { ProgressionSection } from './components/ProgressionSection';
 import { GallerySection } from './components/GallerySection';
@@ -19,6 +20,7 @@ export default function App() {
         <main>
           <HeroSection onDownloadClick={() => setDownloadModalOpen(true)} />
           <StorySection />
+          <CompendiumSection />
           <WorldBossSection />
           <ProgressionSection />
           <GallerySection />

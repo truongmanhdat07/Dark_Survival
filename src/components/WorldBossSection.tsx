@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Flame, KeyRound, ShieldAlert } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { Reveal } from './Reveal';
 
 export function WorldBossSection() {
   const { content } = useLanguage();
@@ -15,17 +16,17 @@ export function WorldBossSection() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-3xl text-center">
           <p className="font-mono-tech text-xs font-medium uppercase tracking-[0.2em] text-[#D4A84B]">
             {eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F3EFE6] sm:text-4xl">
+          <h2 className="mt-3 text-balance font-display text-3xl font-bold tracking-tight text-[#F3EFE6] sm:text-4xl">
             {title}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#A6A095] sm:text-base">
             {subtitle}
           </p>
-        </div>
+        </Reveal>
 
         {/* 6 Horizontal Tabs */}
         <div
@@ -77,14 +78,16 @@ export function WorldBossSection() {
         </div>
 
         {/* Active Panel */}
+        <Reveal delayMs={80}>
         <div
+          key={active.id}
           role="tabpanel"
           id={`panel-${active.id}`}
           aria-labelledby={`tab-${active.id}`}
           style={{
             borderColor: `${active.accentColor}55`,
           }}
-          className="relative mt-8 overflow-hidden rounded-2xl border bg-[#121218] p-6 sm:p-8 lg:p-10"
+          className="animate-fade-scale-in relative mt-8 overflow-hidden rounded-2xl border bg-[#121218] p-6 sm:p-8 lg:p-10"
         >
           {/* Biome subtle radial glow */}
           <div
@@ -184,11 +187,11 @@ export function WorldBossSection() {
 
                 {/* Summoning Altar Card */}
                 {active.altarSprite && (
-                  <div className="flex items-center gap-4 rounded-xl border border-[rgba(212,168,75,0.35)] bg-[#1A1A24] p-4">
+                  <div className="group flex items-center gap-4 rounded-xl border border-[rgba(212,168,75,0.35)] bg-[#1A1A24] p-4 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F2C96B] hover:shadow-[0_12px_28px_rgba(212,168,75,0.16)]">
                     <img
                       src={active.altarSprite}
                       alt={altarCard.title}
-                      className="h-20 w-20 shrink-0 object-contain drop-shadow-[0_0_14px_rgba(212,168,75,0.35)]"
+                      className="h-20 w-20 shrink-0 object-contain drop-shadow-[0_0_14px_rgba(212,168,75,0.35)] transition-transform duration-300 group-hover:scale-110"
                     />
                     <div>
                       <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#D4A84B]">
@@ -263,12 +266,12 @@ export function WorldBossSection() {
 
                 {/* Boss Key Card */}
                 {active.keyName && active.keyIcon && (
-                  <div className="mt-1 flex items-center gap-4 rounded-xl border border-[rgba(212,168,75,0.28)] bg-[#1A1A24] p-4">
+                  <div className="group mt-1 flex items-center gap-4 rounded-xl border border-[rgba(212,168,75,0.28)] bg-[#1A1A24] p-4 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F2C96B] hover:shadow-[0_12px_28px_rgba(212,168,75,0.16)]">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-[rgba(212,168,75,0.22)] bg-[#121218]">
                       <img
                         src={active.keyIcon}
                         alt={active.keyName}
-                        className="h-11 w-11 object-contain"
+                        className="h-11 w-11 object-contain transition-transform duration-300 group-hover:scale-110"
                       />
                     </div>
                     <div>
@@ -286,6 +289,7 @@ export function WorldBossSection() {
             </div>
           )}
         </div>
+        </Reveal>
       </div>
     </section>
   );

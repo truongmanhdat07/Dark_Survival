@@ -30,10 +30,10 @@ export const CONTENT_EN: SiteContent = {
 
   nav: [
     { label: 'Story', href: '#cot-truyen' },
+    { label: 'Compendium', href: '#bach-khoa' },
     { label: 'World & Bosses', href: '#the-gioi-boss' },
     { label: 'Gear & Towers', href: '#trang-bi-thap' },
     { label: 'Gallery', href: '#thu-vien' },
-    { label: 'Specs', href: '#cau-hinh' },
   ],
 
   navCta: 'Download',
@@ -119,6 +119,14 @@ export const CONTENT_EN: SiteContent = {
         },
       },
     ],
+  },
+
+  compendiumSection: {
+    eyebrow: 'WORLD COMPENDIUM',
+    title: 'Towers, Nightmares & Wild Creatures',
+    subtitle:
+      'An arsenal of defense towers, wild beasts, relentless night monsters, and ancient guardians awaits across the realm.',
+    ariaLabel: 'Compendium of defense towers, wild beasts, night monsters, and bosses in Dark Survival',
   },
 
   worldSection: {
@@ -431,48 +439,12 @@ export const CONTENT_EN: SiteContent = {
     placeholderLabel: 'Coming Soon',
   },
 
-  specsSection: {
-    eyebrow: 'SYSTEM REQUIREMENTS',
-    title: 'Lightweight & Smooth on Windows PC',
-    subtitle:
-      'Carefully optimized to run smoothly across most modern Windows desktops and laptops.',
-    forPlatformLabel: 'For PC Windows',
-    specs: [
-      {
-        title: 'Minimum',
-        badge: 'Minimum',
-        highlightNote: 'Runs smoothly on everyday Windows laptops',
-        rows: [
-          { label: 'OS', value: 'Windows 10 / 11 (64-bit)' },
-          { label: 'Processor', value: 'Intel Core i3 / AMD Ryzen 3 or equivalent' },
-          { label: 'Memory', value: '4 GB RAM' },
-          { label: 'Graphics', value: 'Integrated GPU with DirectX 11 support' },
-          { label: 'Storage', value: '1 GB available space' },
-        ],
-      },
-      {
-        title: 'Recommended',
-        badge: 'Recommended',
-        highlightNote: 'Smooth performance in every battle',
-        rows: [
-          { label: 'OS', value: 'Windows 10 / 11 (64-bit)' },
-          { label: 'Processor', value: 'Intel Core i5 / AMD Ryzen 5 or better' },
-          { label: 'Memory', value: '8 GB RAM' },
-          {
-            label: 'Graphics',
-            value: 'Intel Iris Xe / AMD Radeon Vega or DirectX 11/12 GPU',
-          },
-          { label: 'Storage', value: '2 GB SSD available space' },
-        ],
-      },
-    ],
-  },
-
   finalCta: {
     eyebrow: 'READY TO STEP INTO THE DARK?',
     title: 'Your Survival Journey Awaits',
     subtitle:
       'Build your stronghold, forge your gear, conquer 5 Great Dungeons, and face Jiuyou in the Purgatory Abyss.',
+    forPlatformLabel: 'For PC Windows',
   },
 
   downloadModal: {

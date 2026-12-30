@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Compass, Download } from 'lucide-react';
 import { RELEASE_CONFIG } from '../config/release';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -5,6 +6,24 @@ import { useLanguage } from '../i18n/LanguageContext';
 interface HeroSectionProps {
   onDownloadClick: () => void;
 }
+
+const EMBERS = [
+  { left: '6%', size: 4, duration: '9.5s', delay: '-1.2s', drift: '22px', color: '#F2C96B' },
+  { left: '13%', size: 3, duration: '11.2s', delay: '-4.8s', drift: '-16px', color: '#EA580C' },
+  { left: '19%', size: 5, duration: '8.4s', delay: '-2.5s', drift: '28px', color: '#C8282E' },
+  { left: '26%', size: 3, duration: '10.6s', delay: '-6.1s', drift: '-20px', color: '#F2C96B' },
+  { left: '33%', size: 4, duration: '9.1s', delay: '-0.8s', drift: '14px', color: '#EA580C' },
+  { left: '41%', size: 3, duration: '12.0s', delay: '-7.3s', drift: '-24px', color: '#D4A84B' },
+  { left: '48%', size: 5, duration: '8.8s', delay: '-3.4s', drift: '18px', color: '#C8282E' },
+  { left: '55%', size: 3, duration: '10.2s', delay: '-5.6s', drift: '-14px', color: '#F2C96B' },
+  { left: '62%', size: 4, duration: '9.7s', delay: '-2.1s', drift: '26px', color: '#EA580C' },
+  { left: '69%', size: 3, duration: '11.5s', delay: '-8.2s', drift: '-18px', color: '#C8282E' },
+  { left: '76%', size: 5, duration: '8.6s', delay: '-4.0s', drift: '20px', color: '#F2C96B' },
+  { left: '82%', size: 3, duration: '10.9s', delay: '-1.7s', drift: '-22px', color: '#EA580C' },
+  { left: '88%', size: 4, duration: '9.3s', delay: '-6.5s', drift: '16px', color: '#D4A84B' },
+  { left: '93%', size: 3, duration: '11.8s', delay: '-3.0s', drift: '-15px', color: '#C8282E' },
+  { left: '51%', size: 4, duration: '10.4s', delay: '-9.1s', drift: '12px', color: '#EA580C' },
+];
 
 export function HeroSection({ onDownloadClick }: HeroSectionProps) {
   const { content } = useLanguage();
@@ -42,6 +61,28 @@ export function HeroSection({ onDownloadClick }: HeroSectionProps) {
               'radial-gradient(ellipse 85% 65% at 50% 42%, rgba(8,8,12,0.12) 0%, rgba(8,8,12,0.68) 100%)',
           }}
         />
+
+        {/* Rising Crimson-Gold Ember Particles */}
+        <div className="absolute inset-0 overflow-hidden">
+          {EMBERS.map((ember, idx) => (
+            <span
+              key={idx}
+              className="animate-ember absolute bottom-0 rounded-full"
+              style={
+                {
+                  left: ember.left,
+                  width: `${ember.size}px`,
+                  height: `${ember.size}px`,
+                  backgroundColor: ember.color,
+                  boxShadow: `0 0 ${ember.size * 2.5}px ${ember.color}`,
+                  '--ember-duration': ember.duration,
+                  '--ember-delay': ember.delay,
+                  '--ember-drift': ember.drift,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
       </div>
 
       {/* Main Hero Content */}
@@ -63,7 +104,7 @@ export function HeroSection({ onDownloadClick }: HeroSectionProps) {
             <a
               href={RELEASE_CONFIG.downloadUrl}
               download
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#D4A84B] px-6 py-3.5 text-sm font-bold text-[#0B0A08] shadow-[0_0_28px_rgba(212,168,75,0.32)] transition-all hover:bg-[#F2C96B] hover:shadow-[0_0_36px_rgba(242,201,107,0.45)] sm:w-auto sm:text-base"
+              className="cta-shimmer inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#D4A84B] px-6 py-3.5 text-sm font-bold text-[#0B0A08] shadow-[0_0_28px_rgba(212,168,75,0.32)] transition-all hover:bg-[#F2C96B] hover:shadow-[0_0_36px_rgba(242,201,107,0.48)] active:scale-[0.98] sm:w-auto sm:text-base"
             >
               <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{primaryLabel}</span>
@@ -72,7 +113,7 @@ export function HeroSection({ onDownloadClick }: HeroSectionProps) {
             <button
               type="button"
               onClick={onDownloadClick}
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#D4A84B] px-6 py-3.5 text-sm font-bold text-[#0B0A08] shadow-[0_0_28px_rgba(212,168,75,0.32)] transition-all hover:bg-[#F2C96B] hover:shadow-[0_0_36px_rgba(242,201,107,0.45)] sm:w-auto sm:text-base"
+              className="cta-shimmer inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#D4A84B] px-6 py-3.5 text-sm font-bold text-[#0B0A08] shadow-[0_0_28px_rgba(212,168,75,0.32)] transition-all hover:bg-[#F2C96B] hover:shadow-[0_0_36px_rgba(242,201,107,0.48)] active:scale-[0.98] sm:w-auto sm:text-base"
             >
               <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{primaryLabel}</span>
@@ -81,7 +122,7 @@ export function HeroSection({ onDownloadClick }: HeroSectionProps) {
 
           <a
             href="#cot-truyen"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[rgba(212,168,75,0.45)] bg-[#121218]/85 px-6 py-3.5 text-sm font-semibold text-[#F3EFE6] transition-colors hover:border-[#F2C96B] hover:bg-[#1A1A24] sm:w-auto sm:text-base"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[rgba(212,168,75,0.45)] bg-[#121218]/85 px-6 py-3.5 text-sm font-semibold text-[#F3EFE6] transition-all hover:-translate-y-0.5 hover:border-[#F2C96B] hover:bg-[#1A1A24] active:scale-[0.98] sm:w-auto sm:text-base"
           >
             <Compass className="h-4 w-4 text-[#D4A84B]" aria-hidden="true" />
             <span>{content.hero.secondaryCta}</span>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { RELEASE_CONFIG } from '../config/release';
 import { HAS_GALLERY_IMAGES } from '../config/gallery';
@@ -10,11 +10,33 @@ interface NavbarProps {
 
 export function Navbar({ onDownloadClick }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const { lang, setLang, content } = useLanguage();
 
   const navItems = HAS_GALLERY_IMAGES
     ? content.nav
     : content.nav.filter((item) => item.href !== '#thu-vien');
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
 
   const handleDownload = () => {
     setMobileOpen(false);
@@ -70,7 +92,7 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
             >
               VI
             </button>
-            <span className="text-[10px] text-[rgba(212,168,75,0.28)] select-none" aria-hidden="true">
+            <span className="select-none text-[10px] text-[rgba(212,168,75,0.28)]" aria-hidden="true">
               |
             </span>
             <button
@@ -91,7 +113,7 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
             <a
               href={RELEASE_CONFIG.downloadUrl}
               download
-              className="inline-flex items-center gap-2 rounded-md bg-[#D4A84B] px-3 py-2 text-xs font-semibold text-[#0B0A08] transition-colors hover:bg-[#F2C96B] sm:px-3.5 sm:text-sm"
+              className="cta-shimmer inline-flex items-center gap-2 rounded-md bg-[#D4A84B] px-3 py-2 text-xs font-semibold text-[#0B0A08] transition-all hover:bg-[#F2C96B] active:scale-[0.98] sm:px-3.5 sm:text-sm"
             >
               <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{content.navCta}</span>
@@ -100,7 +122,7 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
             <button
               type="button"
               onClick={handleDownload}
-              className="inline-flex items-center gap-2 rounded-md bg-[#D4A84B] px-3 py-2 text-xs font-semibold text-[#0B0A08] transition-colors hover:bg-[#F2C96B] sm:px-3.5 sm:text-sm"
+              className="cta-shimmer inline-flex items-center gap-2 rounded-md bg-[#D4A84B] px-3 py-2 text-xs font-semibold text-[#0B0A08] transition-all hover:bg-[#F2C96B] active:scale-[0.98] sm:px-3.5 sm:text-sm"
             >
               <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{content.navCta}</span>
@@ -117,6 +139,14 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
+      </div>
+
+      {/* 2px Gold Scroll Progress Bar */}
+      <div className="h-[2px] w-full bg-transparent" aria-hidden="true">
+        <div
+          className="h-full bg-gradient-to-r from-[#D4A84B] via-[#F2C96B] to-[#D4A84B] transition-[width] duration-75 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
       </div>
 
       {/* Mobile Dropdown */}

@@ -75,6 +75,43 @@
   }
 }
 
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes fade-scale-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--ember-drift, 18px), -68vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
 .animate-altar-spin {
   animation: altar-spin 40s linear infinite;
 }
@@ -83,13 +120,66 @@
   animation: subtle-float 4.5s ease-in-out infinite;
 }
 
+.animate-marquee-row-1 {
+  animation: marquee-rtl 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-row-2 {
+  animation: marquee-rtl 52s linear infinite;
+  animation-delay: -18s;
+  will-change: transform;
+}
+
+.animate-fade-scale-in {
+  animation: fade-scale-in 250ms ease-out both;
+}
+
+.animate-ember {
+  animation: ember-rise var(--ember-duration, 9s) linear var(--ember-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Primary Gold CTA Shimmer Sweep */
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 252, 235, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cta-shimmer:hover::after {
+  transform: translateX(260%) skewX(-18deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-altar-spin,
-  .animate-subtle-float {
+  .animate-subtle-float,
+  .animate-marquee-row-1,
+  .animate-marquee-row-2,
+  .animate-fade-scale-in,
+  .animate-ember {
     animation: none !important;
+  }
+  .cta-shimmer::after {
+    display: none;
   }
   * {
     transition-duration: 0.01ms !important;

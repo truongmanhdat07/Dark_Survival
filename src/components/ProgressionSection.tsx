@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Hammer, Shield, Sparkles, Swords } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { Reveal } from './Reveal';
 
 export function ProgressionSection() {
   const { content } = useLanguage();
@@ -35,19 +36,20 @@ export function ProgressionSection() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-3xl text-center">
           <p className="font-mono-tech text-xs font-medium uppercase tracking-[0.2em] text-[#D4A84B]">
             {eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F3EFE6] sm:text-4xl">
+          <h2 className="mt-3 text-balance font-display text-3xl font-bold tracking-tight text-[#F3EFE6] sm:text-4xl">
             {title}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#A6A095] sm:text-base">
             {subtitle}
           </p>
-        </div>
+        </Reveal>
 
         {/* ===== PART A: 9-TIER GEAR PROGRESSION ===== */}
+        <Reveal delayMs={70}>
         <div className="mt-12 rounded-2xl border border-[rgba(212,168,75,0.2)] bg-[#121218] p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -104,15 +106,18 @@ export function ProgressionSection() {
           </div>
 
           {/* Synchronized 3-Tool Showcase */}
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div
+            key={activeTier.id}
+            className="animate-fade-scale-in mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3"
+          >
             {tools.map((tool) => (
               <div
                 key={tool.key}
                 style={{ borderColor: `${activeTier.color}40` }}
-                className="relative flex flex-col items-center justify-center overflow-hidden rounded-xl border bg-[#08080C]/85 px-6 py-8 transition-colors"
+                className="group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border bg-[#08080C]/85 px-6 py-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(0,0,0,0.55)]"
               >
                 <div
-                  className="pointer-events-none absolute inset-0 opacity-15"
+                  className="pointer-events-none absolute inset-0 opacity-15 transition-opacity duration-300 group-hover:opacity-28"
                   style={{
                     background: `radial-gradient(circle at 50% 45%, ${activeTier.color}, transparent 70%)`,
                   }}
@@ -121,7 +126,7 @@ export function ProgressionSection() {
                 <img
                   src={tool.src}
                   alt={`${tool.label} — ${activeTier.label}`}
-                  className="relative z-10 h-24 w-24 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.65)] sm:h-28 sm:w-28"
+                  className="relative z-10 h-24 w-24 object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover:scale-110 sm:h-28 sm:w-28"
                 />
                 <p className="relative z-10 mt-4 font-display text-lg font-bold text-[#F3EFE6]">
                   {tool.label}
@@ -136,6 +141,7 @@ export function ProgressionSection() {
             ))}
           </div>
         </div>
+        </Reveal>
 
         {/* ===== PART B: CULTIVATION DEFENSE TOWERS ===== */}
         <div className="mt-14">
@@ -153,37 +159,36 @@ export function ProgressionSection() {
               <span>{offenseTowersTitle}</span>
             </div>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {offenseTowers.map((tower) => (
-                <article
-                  key={tower.id}
-                  className="surface-card flex items-center gap-4 rounded-xl p-4 transition-colors hover:bg-[#1A1A24]"
-                >
-                  <div
-                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border bg-[#08080C]/80 p-2"
-                    style={{ borderColor: `${tower.accentColor}40` }}
-                  >
-                    <img
-                      src={tower.sprite}
-                      alt={tower.name}
-                      className="h-16 w-16 object-contain"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <span
-                      className="font-mono-tech text-[11px] font-medium"
-                      style={{ color: tower.accentColor }}
+              {offenseTowers.map((tower, idx) => (
+                <Reveal key={tower.id} delayMs={idx * 70}>
+                  <article className="surface-card group flex h-full items-center gap-4 rounded-xl p-4 transition-all duration-300 hover:-translate-y-1.5 hover:bg-[#1A1A24] hover:shadow-[0_14px_30px_rgba(0,0,0,0.45)]">
+                    <div
+                      className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border bg-[#08080C]/80 p-2"
+                      style={{ borderColor: `${tower.accentColor}40` }}
                     >
-                      {tower.tierLabel}
-                    </span>
-                    <h4 className="mt-0.5 font-display text-lg font-bold text-[#F3EFE6]">
-                      {tower.name}
-                    </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-[#A6A095]">
-                      {tower.role}
-                    </p>
-                  </div>
-                </article>
+                      <img
+                        src={tower.sprite}
+                        alt={tower.name}
+                        className="h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <span
+                        className="font-mono-tech text-[11px] font-medium"
+                        style={{ color: tower.accentColor }}
+                      >
+                        {tower.tierLabel}
+                      </span>
+                      <h4 className="mt-0.5 font-display text-lg font-bold text-[#F3EFE6]">
+                        {tower.name}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-[#A6A095]">
+                        {tower.role}
+                      </p>
+                    </div>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -195,37 +200,36 @@ export function ProgressionSection() {
               <span>{supportTowersTitle}</span>
             </div>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {supportTowers.map((tower) => (
-                <article
-                  key={tower.id}
-                  className="surface-card flex items-center gap-4 rounded-xl p-4 transition-colors hover:bg-[#1A1A24]"
-                >
-                  <div
-                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border bg-[#08080C]/80 p-2"
-                    style={{ borderColor: `${tower.accentColor}45` }}
-                  >
-                    <img
-                      src={tower.sprite}
-                      alt={tower.name}
-                      className="h-16 w-16 object-contain"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <span
-                      className="font-mono-tech text-[11px] font-medium"
-                      style={{ color: tower.accentColor }}
+              {supportTowers.map((tower, idx) => (
+                <Reveal key={tower.id} delayMs={idx * 70}>
+                  <article className="surface-card group flex h-full items-center gap-4 rounded-xl p-4 transition-all duration-300 hover:-translate-y-1.5 hover:bg-[#1A1A24] hover:shadow-[0_14px_30px_rgba(0,0,0,0.45)]">
+                    <div
+                      className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border bg-[#08080C]/80 p-2"
+                      style={{ borderColor: `${tower.accentColor}45` }}
                     >
-                      {tower.tierLabel}
-                    </span>
-                    <h4 className="mt-0.5 font-display text-lg font-bold text-[#F3EFE6]">
-                      {tower.name}
-                    </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-[#A6A095]">
-                      {tower.role}
-                    </p>
-                  </div>
-                </article>
+                      <img
+                        src={tower.sprite}
+                        alt={tower.name}
+                        className="h-16 w-16 object-contain transition-transform duration-300 group-hover:scale-110"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <span
+                        className="font-mono-tech text-[11px] font-medium"
+                        style={{ color: tower.accentColor }}
+                      >
+                        {tower.tierLabel}
+                      </span>
+                      <h4 className="mt-0.5 font-display text-lg font-bold text-[#F3EFE6]">
+                        {tower.name}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-[#A6A095]">
+                        {tower.role}
+                      </p>
+                    </div>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>

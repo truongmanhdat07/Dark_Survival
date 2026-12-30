@@ -61,13 +61,6 @@ export interface TowerItem {
   accentColor: string;
 }
 
-export interface SystemSpec {
-  title: string;
-  badge: string;
-  highlightNote: string;
-  rows: { label: string; value: string }[];
-}
-
 export interface SiteContent {
   meta: {
     title: string;
@@ -108,6 +101,12 @@ export interface SiteContent {
     subtitle: string;
     cards: SurvivalCard[];
   };
+  compendiumSection: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    ariaLabel: string;
+  };
   worldSection: {
     eyebrow: string;
     title: string;
@@ -145,17 +144,11 @@ export interface SiteContent {
     subtitle: string;
     placeholderLabel: string;
   };
-  specsSection: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    forPlatformLabel: string;
-    specs: SystemSpec[];
-  };
   finalCta: {
     eyebrow: string;
     title: string;
     subtitle: string;
+    forPlatformLabel: string;
   };
   downloadModal: {
     title: string;
