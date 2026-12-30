@@ -60,12 +60,12 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
         </a>
 
         {/* Desktop Nav Links */}
-        <nav aria-label={content.a11y.mainNavAriaLabel} className="hidden items-center gap-1 md:flex">
+        <nav aria-label={content.a11y.mainNavAriaLabel} className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-md px-3.5 py-2 text-sm font-medium text-[#A6A095] transition-colors hover:bg-[#1A1A24] hover:text-[#F3EFE6]"
+              className="shrink-0 whitespace-nowrap rounded-md px-3.5 py-2 text-sm font-medium text-[#A6A095] transition-colors hover:bg-[#1A1A24] hover:text-[#F3EFE6]"
             >
               {item.label}
             </a>
@@ -113,7 +113,7 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
             <a
               href={RELEASE_CONFIG.downloadUrl}
               download
-              className="cta-shimmer inline-flex items-center gap-2 rounded-md bg-[#D4A84B] px-3 py-2 text-xs font-semibold text-[#0B0A08] transition-all hover:bg-[#F2C96B] active:scale-[0.98] sm:px-3.5 sm:text-sm"
+              className="cta-shimmer inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-[#D4A84B] px-3 py-2 text-xs font-semibold text-[#0B0A08] transition-all hover:bg-[#F2C96B] active:scale-[0.98] sm:px-3.5 sm:text-sm"
             >
               <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{content.navCta}</span>
@@ -122,7 +122,7 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
             <button
               type="button"
               onClick={handleDownload}
-              className="cta-shimmer inline-flex items-center gap-2 rounded-md bg-[#D4A84B] px-3 py-2 text-xs font-semibold text-[#0B0A08] transition-all hover:bg-[#F2C96B] active:scale-[0.98] sm:px-3.5 sm:text-sm"
+              className="cta-shimmer inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-[#D4A84B] px-3 py-2 text-xs font-semibold text-[#0B0A08] transition-all hover:bg-[#F2C96B] active:scale-[0.98] sm:px-3.5 sm:text-sm"
             >
               <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{content.navCta}</span>
@@ -132,7 +132,7 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[rgba(212,168,75,0.2)] bg-[#121218] text-[#F3EFE6] transition-colors hover:border-[rgba(212,168,75,0.45)] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[rgba(212,168,75,0.2)] bg-[#121218] text-[#F3EFE6] transition-colors hover:border-[rgba(212,168,75,0.45)] lg:hidden"
             aria-label={mobileOpen ? content.a11y.closeMenuLabel : content.a11y.openMenuLabel}
             aria-expanded={mobileOpen}
           >
@@ -153,7 +153,7 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
       {mobileOpen && (
         <nav
           aria-label={content.a11y.mobileNavAriaLabel}
-          className="border-t border-[rgba(212,168,75,0.16)] bg-[#121218] px-4 py-3 md:hidden"
+          className="border-t border-[rgba(212,168,75,0.16)] bg-[#121218] px-4 py-3 lg:hidden"
         >
           <div className="flex flex-col gap-1">
             {navItems.map((item) => (

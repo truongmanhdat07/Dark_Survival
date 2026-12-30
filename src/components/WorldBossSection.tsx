@@ -100,62 +100,63 @@ export function WorldBossSection() {
             /* ===== TAB 6: PURGATORY ABYSS — JIUYOU + BLACK & WHITE WUCHANG ===== */
             <div className="relative z-10 flex flex-col gap-10">
               {/* Arena Visual Stage */}
-              <div className="relative flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-xl border border-[#DC2626]/35 bg-[#08080C]/85 px-4 py-10 sm:min-h-[420px]">
-                {/* Slowly rotating gold summoning circle */}
-                {active.vfxCircleSprite && (
-                  <img
-                    src={active.vfxCircleSprite}
-                    alt=""
-                    aria-hidden="true"
-                    className="animate-altar-spin pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 object-contain opacity-30 sm:h-[420px] sm:w-[420px]"
-                  />
-                )}
-
-                <div className="relative z-10 grid w-full max-w-4xl grid-cols-1 items-end gap-6 sm:grid-cols-3">
+              <div className="relative flex min-h-[360px] flex-col items-center justify-center overflow-hidden rounded-xl border border-[#DC2626]/35 bg-[#08080C]/85 px-4 py-12 sm:min-h-[440px] sm:py-16">
+                <div className="relative z-10 grid w-full max-w-4xl grid-cols-2 items-end gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-6">
                   {/* Left Guardian: Black Wuchang */}
                   {active.guardians?.[0] && (
-                    <div className="order-2 flex flex-col items-center sm:order-1">
+                    <div className="relative z-10 order-2 flex flex-col items-center sm:order-1">
                       <img
                         src={active.guardians[0].sprite}
                         alt={active.guardians[0].name}
-                        className="h-44 w-auto object-contain drop-shadow-[0_10px_24px_rgba(200,40,46,0.32)] sm:h-56"
+                        className="h-36 w-auto object-contain drop-shadow-[0_10px_24px_rgba(200,40,46,0.32)] sm:h-56"
                       />
-                      <span className="mt-3 font-display text-lg font-bold text-[#F3EFE6]">
+                      <span className="mt-3 text-center font-display text-lg font-bold text-[#F3EFE6]">
                         {active.guardians[0].name}
                       </span>
-                      <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#FCA5A5]">
+                      <span className="text-center font-mono-tech text-[11px] uppercase tracking-wider text-[#FCA5A5]">
                         {active.guardians[0].role}
                       </span>
                     </div>
                   )}
 
                   {/* Centerpiece: True Final Boss Jiuyou */}
-                  <div className="order-1 flex flex-col items-center sm:order-2">
-                    <img
-                      src={active.bossSprite}
-                      alt={active.bossName}
-                      className="animate-subtle-float h-60 w-auto object-contain drop-shadow-[0_14px_34px_rgba(220,38,38,0.45)] sm:h-72"
-                    />
-                    <h3 className="mt-3 font-display text-3xl font-bold text-[#F2C96B]">
+                  <div className="col-span-2 order-1 flex flex-col items-center sm:col-span-1 sm:order-2">
+                    <div className="relative flex items-center justify-center">
+                      {/* Slowly rotating gold summoning circle anchored behind Jiuyou */}
+                      {active.vfxCircleSprite && (
+                        <img
+                          src={active.vfxCircleSprite}
+                          alt=""
+                          aria-hidden="true"
+                          className="animate-altar-spin pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[260px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain opacity-30 sm:h-[340px] sm:w-[340px] lg:h-[420px] lg:w-[420px]"
+                        />
+                      )}
+                      <img
+                        src={active.bossSprite}
+                        alt={active.bossName}
+                        className="animate-subtle-float relative z-10 h-60 w-auto object-contain drop-shadow-[0_14px_34px_rgba(220,38,38,0.45)] sm:h-72"
+                      />
+                    </div>
+                    <h3 className="relative z-10 mt-3 font-display text-3xl font-bold text-[#F2C96B]">
                       {active.bossName}
                     </h3>
-                    <p className="text-center text-xs text-[#A6A095] sm:text-sm">
+                    <p className="relative z-10 text-center text-xs text-[#A6A095] sm:text-sm">
                       {active.bossTitle}
                     </p>
                   </div>
 
                   {/* Right Guardian: White Wuchang */}
                   {active.guardians?.[1] && (
-                    <div className="order-3 flex flex-col items-center">
+                    <div className="relative z-10 order-3 flex flex-col items-center sm:order-3">
                       <img
                         src={active.guardians[1].sprite}
                         alt={active.guardians[1].name}
-                        className="h-44 w-auto -scale-x-100 object-contain drop-shadow-[0_10px_24px_rgba(79,209,197,0.3)] sm:h-56"
+                        className="h-36 w-auto -scale-x-100 object-contain drop-shadow-[0_10px_24px_rgba(79,209,197,0.3)] sm:h-56"
                       />
-                      <span className="mt-3 font-display text-lg font-bold text-[#F3EFE6]">
+                      <span className="mt-3 text-center font-display text-lg font-bold text-[#F3EFE6]">
                         {active.guardians[1].name}
                       </span>
-                      <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#4FD1C5]">
+                      <span className="text-center font-mono-tech text-[11px] uppercase tracking-wider text-[#4FD1C5]">
                         {active.guardians[1].role}
                       </span>
                     </div>

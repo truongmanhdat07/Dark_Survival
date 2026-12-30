@@ -199,7 +199,7 @@ export function ProgressionSection() {
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               <span>{supportTowersTitle}</span>
             </div>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {supportTowers.map((tower, idx) => (
                 <Reveal key={tower.id} delayMs={idx * 70}>
                   <article className="surface-card group flex h-full items-center gap-4 rounded-xl p-4 transition-all duration-300 hover:-translate-y-1.5 hover:bg-[#1A1A24] hover:shadow-[0_14px_30px_rgba(0,0,0,0.45)]">
