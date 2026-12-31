@@ -44,21 +44,21 @@ export function HeroSection({ onDownloadClick }: HeroSectionProps) {
         <img
           src="./assets/ui/MainMenu_BG.webp"
           alt=""
-          className="h-full w-full object-cover object-[center_28%]"
+          className="h-full w-full object-cover object-[center_28%] brightness-[1.08] contrast-[1.04]"
         />
         {/* Top & bottom dark void vignettes while keeping Jiuyou & Blood Moon clear */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(8,8,12,0.72) 0%, rgba(8,8,12,0.22) 32%, rgba(8,8,12,0.52) 66%, #08080C 100%)',
+              'linear-gradient(180deg, rgba(8,8,12,0.45) 0%, rgba(8,8,12,0.08) 32%, rgba(8,8,12,0.38) 68%, #08080C 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 85% 65% at 50% 42%, rgba(8,8,12,0.12) 0%, rgba(8,8,12,0.68) 100%)',
+              'radial-gradient(ellipse 88% 70% at 50% 42%, rgba(8,8,12,0) 0%, rgba(8,8,12,0.48) 100%)',
           }}
         />
 
@@ -94,7 +94,7 @@ export function HeroSection({ onDownloadClick }: HeroSectionProps) {
           className="w-full max-w-[300px] drop-shadow-[0_12px_32px_rgba(0,0,0,0.85)] sm:max-w-[430px] lg:max-w-[500px]"
         />
 
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F3EFE6]/92 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] sm:text-lg">
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F3EFE6]/92 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] sm:text-lg">
           {content.hero.tagline}
         </p>
 

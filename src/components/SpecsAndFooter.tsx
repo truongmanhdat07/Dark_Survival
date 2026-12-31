@@ -72,7 +72,7 @@ export function SpecsAndFooter({ onDownloadClick }: SpecsAndFooterProps) {
             <img
               src="./assets/ui/Logo_DarkSurvival.png"
               alt="Dark Survival"
-              className="h-8 w-auto object-contain opacity-90"
+              className="h-8 w-auto object-contain opacity-95 brightness-[1.2] contrast-[1.06] drop-shadow-[0_0_5px_rgba(242,201,107,0.3)]"
               loading="lazy"
             />
             <div className="h-5 w-px bg-[rgba(212,168,75,0.25)]" aria-hidden="true" />

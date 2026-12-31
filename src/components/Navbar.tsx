@@ -64,13 +64,21 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
         {/* Brand Logo */}
         <a
           href="#top"
-          className="flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-[#F2C96B]"
+          className="relative flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-[#F2C96B]"
           aria-label={content.a11y.logoAriaLabel}
         >
+          <span
+            className="pointer-events-none absolute -inset-x-3 -inset-y-1 rounded-full opacity-30 blur-md"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(242,201,107,0.55) 0%, rgba(200,40,46,0.22) 55%, transparent 75%)',
+            }}
+            aria-hidden="true"
+          />
           <img
             src="./assets/ui/Logo_DarkSurvival.png"
             alt="Dark Survival"
-            className="h-9 w-auto object-contain sm:h-10"
+            className="relative z-10 h-10 w-auto object-contain brightness-[1.22] contrast-[1.08] drop-shadow-[0_0_6px_rgba(242,201,107,0.35)] sm:h-11"
           />
         </a>
 
