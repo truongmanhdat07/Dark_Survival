@@ -69,13 +69,11 @@ export function SpecsAndFooter({ onDownloadClick }: SpecsAndFooterProps) {
       <footer className="border-t border-[rgba(212,168,75,0.16)] bg-[#08080C] py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <div className="flex items-center gap-3">
-            <img
-              src="./assets/ui/Logo_DarkSurvival.png"
-              alt="Dark Survival"
-              className="h-8 w-auto object-contain opacity-95 brightness-[1.2] contrast-[1.06] drop-shadow-[0_0_5px_rgba(242,201,107,0.3)]"
-              loading="lazy"
-            />
-            <div className="h-5 w-px bg-[rgba(212,168,75,0.25)]" aria-hidden="true" />
+            <span className="font-display text-sm font-bold uppercase tracking-[0.14em] whitespace-nowrap sm:text-base">
+              <span className="text-[#F2C96B]">DARK</span>{' '}
+              <span className="text-[#F3EFE6]">SURVIVAL</span>
+            </span>
+            <div className="h-4 w-px bg-[rgba(212,168,75,0.28)]" aria-hidden="true" />
             <span className="font-mono-tech text-xs text-[#A6A095]">
               {content.footer.credit}
             </span>

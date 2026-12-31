@@ -100,14 +100,24 @@
     transform: translate3d(0, 0, 0) scale(0.6);
     opacity: 0;
   }
-  18% {
+  15% {
     opacity: 0.9;
   }
-  75% {
-    opacity: 0.65;
+  50% {
+    transform: translate3d(
+        var(--ember-mid-drift, -10px),
+        calc(var(--ember-height, -108vh) * 0.52),
+        0
+      )
+      scale(0.95);
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.55;
   }
   100% {
-    transform: translate3d(var(--ember-drift, 18px), -68vh, 0) scale(1.1);
+    transform: translate3d(var(--ember-drift, 18px), var(--ember-height, -108vh), 0)
+      scale(1.1);
     opacity: 0;
   }
 }
