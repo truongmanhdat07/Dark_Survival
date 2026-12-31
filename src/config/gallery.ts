@@ -3,6 +3,15 @@ export interface LocalizedText {
   en: string;
 }
 
+export interface GalleryVideoConfig {
+  id: string;
+  title: LocalizedText;
+  caption: LocalizedText;
+  videoSrc: string | null;
+  youtubeId: string | null;
+  posterSrc: string | null;
+}
+
 export interface GallerySlot {
   id: string;
   title: LocalizedText;
@@ -10,6 +19,25 @@ export interface GallerySlot {
   expectedFilename: string;
   imageSrc: string | null;
 }
+
+/**
+ * Video giới thiệu ở slide đầu tiên (Kiểu A — App Store × Steam).
+ * Dùng `videoSrc` cho file `.mp4` ngắn tự phát hoặc `youtubeId` cho trailer YouTube.
+ */
+export const GALLERY_VIDEO: GalleryVideoConfig = {
+  id: 'official-trailer',
+  title: {
+    vi: 'Trailer Chính Thức',
+    en: 'Official Trailer',
+  },
+  caption: {
+    vi: 'Bước vào thế giới Dark Survival: dựng căn cứ ban ngày, thủ Đêm Huyết Nguyệt và khai mở Đấu Trường Luyện Ngục.',
+    en: 'Step into Dark Survival: fortify your stronghold by day, survive the Blood Moon, and unseal the Purgatory Abyss.',
+  },
+  videoSrc: null,
+  youtubeId: null,
+  posterSrc: null,
+};
 
 /**
  * 6 slot ảnh chụp in-game tỷ lệ 16:9.
@@ -97,4 +125,8 @@ export const GALLERY_SLOTS: GallerySlot[] = [
   },
 ];
 
-export const HAS_GALLERY_IMAGES = GALLERY_SLOTS.some((s) => Boolean(s.imageSrc));
+export const HAS_GALLERY_MEDIA =
+  Boolean(GALLERY_VIDEO.videoSrc || GALLERY_VIDEO.youtubeId) ||
+  GALLERY_SLOTS.some((s) => Boolean(s.imageSrc));
+
+export const HAS_GALLERY_IMAGES = HAS_GALLERY_MEDIA;

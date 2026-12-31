@@ -21,6 +21,12 @@ export const CONTENT_VI: SiteContent = {
     closeLightboxLabel: 'Đóng xem ảnh',
     closeModalLabel: 'Đóng thông báo',
     backToTopLabel: 'Lên đầu trang',
+    prevSlideLabel: 'Xem nội dung trước',
+    nextSlideLabel: 'Xem nội dung tiếp theo',
+    playVideoLabel: 'Phát video',
+    muteVideoLabel: 'Tắt tiếng',
+    unmuteVideoLabel: 'Bật tiếng',
+    selectSlidePrefix: 'Chọn mục',
   },
 
   brand: {

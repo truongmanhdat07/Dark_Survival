@@ -80,6 +80,12 @@ export interface SiteContent {
     closeLightboxLabel: string;
     closeModalLabel: string;
     backToTopLabel: string;
+    prevSlideLabel: string;
+    nextSlideLabel: string;
+    playVideoLabel: string;
+    muteVideoLabel: string;
+    unmuteVideoLabel: string;
+    selectSlidePrefix: string;
   };
   brand: {
     name: string;

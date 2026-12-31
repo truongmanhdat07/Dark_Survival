@@ -21,6 +21,12 @@ export const CONTENT_EN: SiteContent = {
     closeLightboxLabel: 'Close image preview',
     closeModalLabel: 'Close dialog',
     backToTopLabel: 'Back to top',
+    prevSlideLabel: 'Previous slide',
+    nextSlideLabel: 'Next slide',
+    playVideoLabel: 'Play video',
+    muteVideoLabel: 'Mute audio',
+    unmuteVideoLabel: 'Unmute audio',
+    selectSlidePrefix: 'Select slide',
   },
 
   brand: {
