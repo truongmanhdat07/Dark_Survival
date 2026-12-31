@@ -61,20 +61,17 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[rgba(212,168,75,0.16)] bg-[#08080C]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Wordmark */}
+        {/* Brand Logo */}
         <a
           href="#top"
-          className="group flex items-center rounded-md py-1 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[#F2C96B]"
+          className="flex shrink-0 items-center rounded-md py-1 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[#F2C96B]"
           aria-label={content.a11y.logoAriaLabel}
         >
-          <span className="font-display text-base font-bold uppercase tracking-[0.14em] whitespace-nowrap sm:text-lg">
-            <span className="text-[#F2C96B] transition-colors group-hover:text-[#F8DC94]">
-              DARK
-            </span>{' '}
-            <span className="text-[#F3EFE6] transition-colors group-hover:text-white">
-              SURVIVAL
-            </span>
-          </span>
+          <img
+            src="./assets/ui/Logo_DarkSurvival_Nav.png"
+            alt="Dark Survival"
+            className="h-6 w-auto max-w-[145px] object-contain sm:h-7 sm:max-w-none lg:h-8"
+          />
         </a>
 
         {/* Desktop Nav Links */}
