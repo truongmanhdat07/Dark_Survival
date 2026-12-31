@@ -11,6 +11,7 @@ interface NavbarProps {
 export function Navbar({ onDownloadClick }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeHref, setActiveHref] = useState<string | null>(null);
   const { lang, setLang, content } = useLanguage();
 
   const navItems = HAS_GALLERY_IMAGES
@@ -18,25 +19,39 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
     : content.nav.filter((item) => item.href !== '#thu-vien');
 
   useEffect(() => {
-    const updateProgress = () => {
+    const sectionHrefs = navItems.map((item) => item.href);
+
+    const updateOnScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight <= 0) {
         setScrollProgress(0);
-        return;
+      } else {
+        setScrollProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
       }
-      setScrollProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
+
+      // Scroll-spy: clear highlight while in Hero (#top), otherwise highlight the current section
+      const threshold = 140;
+      let current: string | null = null;
+      for (const href of sectionHrefs) {
+        const el = document.getElementById(href.slice(1));
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= threshold) {
+          current = href;
+        }
+      }
+      setActiveHref(current);
     };
 
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
+    updateOnScroll();
+    window.addEventListener('scroll', updateOnScroll, { passive: true });
+    window.addEventListener('resize', updateOnScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
+      window.removeEventListener('scroll', updateOnScroll);
+      window.removeEventListener('resize', updateOnScroll);
     };
-  }, []);
+  }, [navItems]);
 
   const handleDownload = () => {
     setMobileOpen(false);
@@ -61,15 +76,23 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
 
         {/* Desktop Nav Links */}
         <nav aria-label={content.a11y.mainNavAriaLabel} className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="shrink-0 whitespace-nowrap rounded-md px-3.5 py-2 text-sm font-medium text-[#A6A095] transition-colors hover:bg-[#1A1A24] hover:text-[#F3EFE6]"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = activeHref === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? 'location' : undefined}
+                className={`shrink-0 whitespace-nowrap rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-[#D4A84B]/12 text-[#F2C96B]'
+                    : 'text-[#A6A095] hover:bg-[#1A1A24] hover:text-[#F3EFE6]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Language Toggle + CTA + Mobile Menu Button */}
@@ -156,16 +179,24 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
           className="border-t border-[rgba(212,168,75,0.16)] bg-[#121218] px-4 py-3 lg:hidden"
         >
           <div className="flex flex-col gap-1">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm font-medium text-[#F3EFE6] transition-colors hover:bg-[#1A1A24] hover:text-[#F2C96B]"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeHref === item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#D4A84B]/12 text-[#F2C96B]'
+                      : 'text-[#F3EFE6] hover:bg-[#1A1A24] hover:text-[#F2C96B]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
         </nav>
       )}

@@ -9,6 +9,7 @@ import { ProgressionSection } from './components/ProgressionSection';
 import { GallerySection } from './components/GallerySection';
 import { SpecsAndFooter } from './components/SpecsAndFooter';
 import { DownloadModal } from './components/DownloadModal';
+import { BackToTop } from './components/BackToTop';
 
 export default function App() {
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
@@ -26,6 +27,7 @@ export default function App() {
           <GallerySection />
           <SpecsAndFooter onDownloadClick={() => setDownloadModalOpen(true)} />
         </main>
+        <BackToTop />
         <DownloadModal
           open={downloadModalOpen}
           onClose={() => setDownloadModalOpen(false)}

@@ -79,6 +79,7 @@ export interface SiteContent {
     zoomImagePrefix: string;
     closeLightboxLabel: string;
     closeModalLabel: string;
+    backToTopLabel: string;
   };
   brand: {
     name: string;
@@ -154,6 +155,8 @@ export interface SiteContent {
     title: string;
     releaseNote: string;
     closeLabel: string;
+    shareLabel: string;
+    copiedLabel: string;
     platformLabel: string;
     platformValue: string;
     statusLabel: string;

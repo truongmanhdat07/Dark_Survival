@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Clock, Monitor, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Clock, Monitor, Share2, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface DownloadModalProps {
@@ -9,9 +9,18 @@ interface DownloadModalProps {
 
 export function DownloadModal({ open, onClose }: DownloadModalProps) {
   const { content } = useLanguage();
+  const [copied, setCopied] = useState(false);
+  const resetTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setCopied(false);
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+        resetTimerRef.current = null;
+      }
+      return;
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -19,9 +28,41 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, []);
+
   if (!open) return null;
 
   const modal = content.downloadModal;
+
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = window.location.href;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    setCopied(true);
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+    }
+    resetTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      resetTimerRef.current = null;
+    }, 2000);
+  };
 
   return (
     <div
@@ -73,7 +114,23 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
           </div>
         </dl>
 
-        <div className="mt-6 flex justify-end">
+        <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:items-center sm:justify-end">
+          <button
+            type="button"
+            onClick={handleShare}
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors sm:w-auto ${
+              copied
+                ? 'border-[#4FD1C5]/60 bg-[#4FD1C5]/12 text-[#4FD1C5]'
+                : 'border-[rgba(212,168,75,0.35)] bg-[#121218] text-[#F3EFE6] hover:border-[#F2C96B] hover:bg-[#1A1A24]'
+            }`}
+          >
+            {copied ? (
+              <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            )}
+            <span>{copied ? modal.copiedLabel : modal.shareLabel}</span>
+          </button>
           <button
             type="button"
             onClick={onClose}

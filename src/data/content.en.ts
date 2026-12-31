@@ -20,6 +20,7 @@ export const CONTENT_EN: SiteContent = {
     zoomImagePrefix: 'Expand image',
     closeLightboxLabel: 'Close image preview',
     closeModalLabel: 'Close dialog',
+    backToTopLabel: 'Back to top',
   },
 
   brand: {
@@ -452,6 +453,8 @@ export const CONTENT_EN: SiteContent = {
     releaseNote:
       'Dark Survival is coming soon to Windows PC. The download link will open as soon as the official release is ready.',
     closeLabel: 'Close',
+    shareLabel: 'Share page',
+    copiedLabel: 'Link copied',
     platformLabel: 'Platform',
     platformValue: 'PC Windows',
     statusLabel: 'Status',

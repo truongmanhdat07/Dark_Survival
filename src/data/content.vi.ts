@@ -20,6 +20,7 @@ export const CONTENT_VI: SiteContent = {
     zoomImagePrefix: 'Phóng to ảnh',
     closeLightboxLabel: 'Đóng xem ảnh',
     closeModalLabel: 'Đóng thông báo',
+    backToTopLabel: 'Lên đầu trang',
   },
 
   brand: {
@@ -452,6 +453,8 @@ export const CONTENT_VI: SiteContent = {
     releaseNote:
       'Dark Survival sẽ sớm ra mắt trên PC Windows. Đường dẫn tải game sẽ được mở ngay khi phát hành chính thức.',
     closeLabel: 'Đóng',
+    shareLabel: 'Chia sẻ trang',
+    copiedLabel: 'Đã sao chép',
     platformLabel: 'Nền tảng',
     platformValue: 'PC Windows',
     statusLabel: 'Trạng thái',
