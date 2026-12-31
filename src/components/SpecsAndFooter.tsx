@@ -67,18 +67,12 @@ export function SpecsAndFooter({ onDownloadClick }: SpecsAndFooterProps) {
 
       {/* Angespur Footer */}
       <footer className="border-t border-[rgba(212,168,75,0.16)] bg-[#08080C] py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 text-center sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <img
               src="./assets/ui/Logo_Angespur_Emblem.png"
               alt="Angespur"
-              className="h-8 w-auto object-contain"
-              loading="lazy"
-            />
-            <img
-              src="./assets/ui/Logo_DarkSurvival_Nav.png"
-              alt="Dark Survival"
-              className="h-5 w-auto object-contain opacity-90"
+              className="h-9 w-auto object-contain"
               loading="lazy"
             />
             <div className="h-4 w-px bg-[rgba(212,168,75,0.28)]" aria-hidden="true" />
