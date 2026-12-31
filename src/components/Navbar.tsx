@@ -64,13 +64,19 @@ export function Navbar({ onDownloadClick }: NavbarProps) {
         {/* Brand Logo */}
         <a
           href="#top"
-          className="flex shrink-0 items-center rounded-md py-1 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[#F2C96B]"
+          className="flex shrink-0 items-center gap-2.5 rounded-md py-1 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[#F2C96B]"
           aria-label={content.a11y.logoAriaLabel}
         >
           <img
+            src="./assets/ui/Logo_Angespur_Emblem.png"
+            alt="Angespur — Dark Survival"
+            className="h-9 w-auto shrink-0 object-contain sm:h-10"
+          />
+          <img
             src="./assets/ui/Logo_DarkSurvival_Nav.png"
-            alt="Dark Survival"
-            className="h-6 w-auto max-w-[145px] object-contain sm:h-7 sm:max-w-none lg:h-8"
+            alt=""
+            aria-hidden="true"
+            className="hidden h-5 w-auto object-contain sm:block"
           />
         </a>
 
